@@ -1,0 +1,12 @@
+--- server.ts
++++ server.ts
+@@ -334,6 +334,9 @@
+           categoria: normalizeCategory(p.categoria, p.title)
+         };
+       });
++      cachedCatalog = allProducts;
++      return allProducts;
++    } finally {
+       isFetchingCatalog = false;
+     }
+   }

@@ -1,0 +1,441 @@
+   580	    }
+   581	
+   582	    setIsGeneratingPDF(true);
+   583	    setPdfProgress({ current: 0, total: productsToPrint.length });
+   584	    
+   585	
+   586	
+   587	      // Ensure the font is ready for canvas rendering
+   588	      if (document.fonts && document.fonts.load) {
+   589	    
+   590	
+   591	              try {
+   592	                  await document.fonts.load('32px "Pacifico"');
+   593	              } catch(e) {
+   594	              console.warn("Font loading wait failed, continuing anyway", e);
+   595	          }
+   596	      }
+   597	
+   598	      const { jsPDF } = await import("jspdf");
+   599	      const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+   600	      const pageWidth = pdf.internal.pageSize.getWidth();
+   601	      const pageHeight = pdf.internal.pageSize.getHeight();
+   602	      
+   603	      // Portada
+   604	      pdf.setFillColor(249, 250, 251); 
+   605	      pdf.rect(0, 0, pageWidth, pageHeight, 'F');
+   606	      
+   607	      pdf.setTextColor(17, 24, 39);
+   608	      pdf.setFontSize(44);
+   609	      pdf.setFont("times", "normal");
+   610	      const titleText = `Catálogo ${printBrand === "TODAS" ? "General" : printBrand}`;
+   611	      pdf.text(titleText, pageWidth / 2, pageHeight / 2 - 40, { align: 'center' });
+   612	      
+   613	      if (printCategory !== "TODOS") {
+   614	          pdf.setFontSize(24);
+   615	          pdf.setTextColor(55, 65, 81);
+   616	          pdf.text(printCategory, pageWidth / 2, pageHeight / 2 + 10, { align: 'center' });
+   617	      }
+   618	      
+   619	      pdf.setFontSize(18);
+   620	      pdf.setTextColor(107, 114, 128);
+   621	      pdf.setFont("helvetica", "normal");
+   622	      pdf.text("Temporada 2026", pageWidth / 2, pageHeight / 2 + 50, { align: 'center' });
+   623	      
+   624	      const loadImage = (url: string): Promise<HTMLImageElement> => {
+   625	          return new Promise((resolve, reject) => {
+   626	              const img = new Image();
+   627	              img.crossOrigin = 'Anonymous';
+   628	              img.onload = () => resolve(img);
+   629	              img.onerror = () => reject(new Error("Failed to load image"));
+   630	              
+   631	              if (url.startsWith('/')) {
+   632	                  img.src = url;
+   633	              } else {
+   634	                  let targetUrl = url;
+   635	                  if (url.startsWith('//')) {
+   636	                      targetUrl = 'https:' + url;
+   637	                  }
+   638	                  img.src = `/api/image-proxy?url=${encodeURIComponent(targetUrl)}`;
+   639	              }
+   640	          });
+   641	      };
+   642	
+   643	      for (let i = 0; i < productsToPrint.length; i++) {
+   644	          const product = productsToPrint[i];
+   645	          setPdfProgress({ current: i + 1, total: productsToPrint.length });
+   646	          // Damos un respiro al main thread para que React pueda renderizar el progreso
+   647	          await new Promise(resolve => setTimeout(resolve, 50));
+   648	          
+   649	          pdf.addPage();
+   650	          
+   651	          pdf.setFillColor(243, 244, 246);
+   652	          pdf.rect(0, 0, pageWidth, pageHeight, 'F');
+   653	          
+   654	          let titleColor = {r: 55, g: 65, b: 81};
+   655	          
+   656	          if (product.images && product.images.length > 0) {
+   657	        
+   658	
+   659	                  const imgUrl = getOptimizedImageUrl(product.images[0], 1200);
+   660	                  const img = await loadImage(imgUrl);
+   661	                  
+   662	                  titleColor = getDominantVibrantColor(img);
+   663	                  
+   664	                  const imgRatio = img.width / img.height;
+   665	                  const pageRatio = pageWidth / pageHeight;
+   666	                  
+   667	                  let drawWidth, drawHeight, x, y;
+   668	                  
+   669	                  if (imgRatio > pageRatio) {
+   670	                      drawHeight = pageHeight;
+   671	                      drawWidth = drawHeight * imgRatio;
+   672	                      x = (pageWidth - drawWidth) / 2;
+   673	                      y = 0;
+   674	                  } else {
+   675	                      drawWidth = pageWidth;
+   676	                      drawHeight = drawWidth / imgRatio;
+   677	                      x = 0;
+   678	                      y = (pageHeight - drawHeight) / 2;
+   679	                  }
+   680	                  
+   681	                  const maxDim = 800;
+   682	                  let targetWidth = img.width;
+   683	                  let targetHeight = img.height;
+   684	                  if (targetWidth > maxDim || targetHeight > maxDim) {
+   685	                      if (targetWidth > targetHeight) {
+   686	                          targetHeight = Math.round((maxDim / targetWidth) * targetHeight);
+   687	                          targetWidth = maxDim;
+   688	                      } else {
+   689	                          targetWidth = Math.round((maxDim / targetHeight) * targetWidth);
+   690	                          targetHeight = maxDim;
+   691	                      }
+   692	                  }
+   693	                  
+   694	                  const canvas = document.createElement('canvas');
+   695	                  canvas.width = targetWidth;
+   696	                  canvas.height = targetHeight;
+   697	                  const ctx = canvas.getContext('2d');
+   698	                  if (ctx) {
+   699	                      ctx.fillStyle = "#FFFFFF";
+   700	                      ctx.fillRect(0,0,canvas.width, canvas.height);
+   701	                      ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+   702	                      const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+   703	                      pdf.addImage(dataUrl, 'JPEG', x, y, drawWidth, drawHeight);
+   704	                  }
+   705	              } catch (e) {
+   706	                  console.error("Error loading image for PDF", e);
+   707	              }
+   708	          }
+   709	          
+   710	          const boxWidth = pageWidth - 60; 
+   711	          
+   712	          // Generate Title via Canvas for custom cursive font (centered, bigger)
+   713	          const titleCanvasData = renderTextToCanvas(product.title, titleColor, pageWidth - 60, 52, true);
+   714	          
+   715	          let boxHeight = 0;
+   716	          if (product.variantes && product.variantes.length > 0) {
+   717	              const displayCount = Math.min(product.variantes.length, 6);
+   718	              const isMany = displayCount > 4;
+   719	              const cols = isMany ? 3 : 2;
+   720	              const numRows = Math.ceil(displayCount / cols);
+   721	              boxHeight = 30 + (numRows * 54); 
+   722	          } else {
+   723	              boxHeight = 60; // For single item SKU + Price
+   724	          }
+   725	          
+   726	          const boxX = 30;
+   727	          const boxY = pageHeight - boxHeight - 30; // Very bottom edge
+   728	          
+   729	          const setPdfOpacity = (doc: any, opacity: number) => {
+   730	       
+   731	
+   732	             try {
+   733	                if (typeof doc.GState === 'function') {
+   734	                    doc.setGState(new doc.GState({opacity, 'ca': opacity, 'CA': opacity}));
+   735	                } else if (doc.internal && typeof doc.internal.GState === 'function') {
+   736	                    doc.setGState(new doc.internal.GState({opacity, 'ca': opacity, 'CA': opacity}));
+   737	                }
+   738	             } catch(e) {
+   739	                console.warn("Opacity fallback", e);
+   740	             }
+   741	          };
+   742	
+   743	          // Elegant dark glass effect with 45% opacity to not hide the image
+   744	          setPdfOpacity(pdf, 0.45);
+   745	          pdf.setFillColor(0, 0, 0); 
+   746	          pdf.roundedRect(boxX, boxY, boxWidth, boxHeight, 16, 16, 'F');
+   747	          
+   748	          // Subtle border to enhance glassmorphism
+   749	          setPdfOpacity(pdf, 0.2);
+   750	          pdf.setDrawColor(255, 255, 255);
+   751	          pdf.setLineWidth(1);
+   752	          pdf.roundedRect(boxX, boxY, boxWidth, boxHeight, 16, 16, 'D');
+   753	          
+   754	          setPdfOpacity(pdf, 1.0);
+   755	          
+   756	          if (titleCanvasData) {
+   757	              // Draw centered title at the very top of the page
+   758	              const titleX = (pageWidth - titleCanvasData.pdfWidth) / 2;
+   759	              pdf.addImage(titleCanvasData.dataUrl, 'PNG', titleX, 40, titleCanvasData.pdfWidth, titleCanvasData.pdfHeight);
+   760	          } else {
+   761	              // Fallback
+   762	              pdf.setTextColor(titleColor.r, titleColor.g, titleColor.b);
+   763	              pdf.setFontSize(28);
+   764	              pdf.setFont("helvetica", "bold");
+   765	              const splitTitle = pdf.splitTextToSize(product.title, pageWidth - 60);
+   766	              pdf.text(splitTitle, pageWidth / 2, 80, { align: 'center' });
+   767	          }
+   768	          
+   769	          if (!product.variantes || product.variantes.length === 0) {
+   770	              let singleY = boxY + 25;
+   771	              
+   772	              pdf.setFontSize(11);
+   773	              pdf.setFont("helvetica", "normal");
+   774	              pdf.setTextColor(200, 200, 200);
+   775	              pdf.text(`SKU: ${product.sku || ""}`, boxX + 30, singleY);
+   776	              
+   777	              if (printIncludePrices) {
+   778	                  pdf.setFontSize(16);
+   779	                  pdf.setFont("helvetica", "bold");
+   780	                  pdf.setTextColor(212, 175, 55); // Gold
+   781	                  const priceStr = `${Number(product.price || 0).toFixed(2)}`;
+   782	                  pdf.text(priceStr, boxX + 30, singleY + 20);
+   783	              }
+   784	          }
+   785	          
+   786	          let currentY = boxY + 25;
+   787	          
+   788	          if (product.variantes && product.variantes.length > 0) {
+   789	              const displayVariants = product.variantes.slice(0, 6);
+   790	              const isMany = displayVariants.length > 4;
+   791	              const cols = isMany ? 3 : 2;
+   792	              
+   793	              for (let vIdx = 0; vIdx < displayVariants.length; vIdx++) {
+   794	                  const v = displayVariants[vIdx];
+   795	                  const col = vIdx % cols;
+   796	                  const row = Math.floor(vIdx / cols);
+   797	                  
+   798	                  // Spreading across the entire width properly
+   799	                  const colWidth = (boxWidth - 40) / cols;
+   800	                  const itemX = boxX + 25 + (col * colWidth);
+   801	                  
+   802	                  const itemY = currentY + (row * 54); // Tighter dynamic row spacing
+   803	                  
+   804	                  pdf.setFontSize(16); // Balanced size name
+   805	                  pdf.setFont("helvetica", "bold");
+   806	                  pdf.setTextColor(255, 255, 255);
+   807	                  const formattedSizeName = formatVariantSize(v.tamaño, product, v.sku || "");
+   808	                  pdf.text(formattedSizeName, itemX, itemY);
+   809	                  
+   810	                  pdf.setFontSize(11); // Balanced SKU
+   811	                  pdf.setFont("helvetica", "normal");
+   812	                  pdf.setTextColor(200, 200, 200);
+   813	                  pdf.text(v.sku || "", itemX, itemY + 14);
+   814	                  
+   815	                  if (printIncludePrices) {
+   816	                      pdf.setFontSize(16); // Balanced price
+   817	                      pdf.setFont("helvetica", "bold");
+   818	                      pdf.setTextColor(212, 175, 55);
+   819	                      pdf.text(`${Number(v.precio_actual || 0).toFixed(2)}`, itemX, itemY + 30);
+   820	                  }
+   821	              }
+   822	          }
+   823	          
+   824	          pdf.setFontSize(8);
+   825	          pdf.setFont("helvetica", "bold");
+   826	          pdf.setTextColor(200, 200, 200);
+   827	          const footerText = `${product.marca || printBrand} ${product.categoria ? `| ${product.categoria}` : ''}`.toUpperCase();
+   828	          pdf.text(footerText, boxX + 32, boxY + boxHeight - 14);
+   829	          
+   830	          setPdfOpacity(pdf, 0.2);
+   831	          pdf.setDrawColor(255, 255, 255);
+   832	          pdf.line(boxX + 32, boxY + boxHeight - 24, boxX + boxWidth - 32, boxY + boxHeight - 24);
+   833	          setPdfOpacity(pdf, 1.0);
+   834	          
+   835	          if (product.images && product.images.length > 0 && product.body_html) {
+   836	              let htmlDesc = product.body_html;
+   837	              if (product.marca && product.marca.toUpperCase() === 'CONCORD') {
+   838	                  const idxCaracteristicas = htmlDesc.toLowerCase().indexOf('características principales');
+   839	                  if (idxCaracteristicas !== -1) {
+   840	                      htmlDesc = htmlDesc.substring(idxCaracteristicas);
+   841	                  }
+   842	              }
+   843	
+   844	              let plainTextDesc = htmlDesc
+   845	                  .replace(/<br\s*\/?>/gi, '\n')
+   846	                  .replace(/<\/p>/gi, '\n\n')
+   847	                  .replace(/<\/ul>/gi, '\n\n')
+   848	                  .replace(/<\/li>/gi, '\n')
+   849	                  .replace(/<li>/gi, '  \'  ')
+   850	                  .replace(/<[^>]*>?/gm, '')
+   851	                  .trim()
+   852	                  .replace(/\n{3,}/g, '\n\n');
+   853	                  
+   854	              plainTextDesc = plainTextDesc
+   855	                  .replace(/&nbsp;/g, ' ')
+   856	                  .replace(/&amp;/g, '&')
+   857	                  .replace(/&lt;/g, '<')
+   858	                  .replace(/&gt;/g, '>')
+   859	                  .replace(/&quot;/g, '"')
+   860	                  .replace(/&#39;/g, "'")
+   861	                  .replace(/&ntilde;/g, 'ñ')
+   862	                  .replace(/&Ntilde;/g, 'Ñ')
+   863	                  .replace(/&aacute;/g, 'á')
+   864	                  .replace(/&eacute;/g, 'é')                  
+   865	                  .replace(/&iacute;/g, 'í')
+   866	                  .replace(/&oacute;/g, 'ó')
+   867	                  .replace(/&uacute;/g, 'ú')
+   868	                  .replace(/&Aacute;/g, 'Á')
+   869	                  .replace(/&Eacute;/g, 'É')
+   870	                  .replace(/&Iacute;/g, 'Í')
+   871	                  .replace(/&Oacute;/g, 'Ó')
+   872	                  .replace(/&Uacute;/g, 'Ú')
+   873	                  .replace(/&middot;/g, '·')
+   874	                  .replace(/\u00A0/g, ' ') // Fix Non-breaking spaces
+   875	                  .replace(/[^\S\r\n]+/g, ' ') // Fix any other weird spaces (keep newlines)
+   876	                  .replace(/[\u2018\u2019]/g, "'") // Smart quotes
+   877	                  .replace(/[\u201C\u201D]/g, '"') // Smart double quotes
+   878	                  .replace(/[\u2013\u2014]/g, '-') // Em/En dashes
+   879	                  .replace(/\u2026/g, '...') // Ellipsis
+   880	                  .replace(/[^\x00-\xFF]/g, ''); // Strip emojis and unsupported jsPDF chars
+   881	
+   882	              if (plainTextDesc) {
+   883	                  pdf.addPage();
+   884	                  pdf.setFillColor(243, 244, 246);
+   885	                  pdf.rect(0, 0, pageWidth, pageHeight, 'F');
+   886	                  
+   887	            
+   888	
+   889	                      const imgToUse = product.images.length > 1 ? product.images[1] : product.images[0];
+   890	                      const imgUrl2 = getOptimizedImageUrl(imgToUse, 1200);
+   891	                      const img2 = await loadImage(imgUrl2);
+   892	                      const imgRatio2 = img2.width / img2.height;
+   893	                      const pageRatio2 = pageWidth / pageHeight;
+   894	                      let drawWidth2, drawHeight2, x2, y2;
+   895	                      
+   896	                      if (imgRatio2 > pageRatio2) {
+   897	                          drawHeight2 = pageHeight;
+   898	                          drawWidth2 = drawHeight2 * imgRatio2;
+   899	                          x2 = (pageWidth - drawWidth2) / 2;
+   900	                          y2 = 0;
+   901	                      } else {
+   902	                          drawWidth2 = pageWidth;
+   903	                          drawHeight2 = drawWidth2 / imgRatio2;
+   904	                          x2 = 0;
+   905	                          y2 = (pageHeight - drawHeight2) / 2;
+   906	                      }
+   907	                      
+   908	                      const maxDim = 800;
+   909	                      let targetWidth2 = img2.width;
+   910	                      let targetHeight2 = img2.height;
+   911	                      if (targetWidth2 > maxDim || targetHeight2 > maxDim) {
+   912	                          if (targetWidth2 > targetHeight2) {
+   913	                              targetHeight2 = Math.round((maxDim / targetWidth2) * targetHeight2);
+   914	                              targetWidth2 = maxDim;
+   915	                          } else {
+   916	                              targetWidth2 = Math.round((maxDim / targetHeight2) * targetWidth2);
+   917	                              targetHeight2 = maxDim;
+   918	                          }
+   919	                      }
+   920	                      const canvas2 = document.createElement('canvas');
+   921	                      canvas2.width = targetWidth2;
+   922	                      canvas2.height = targetHeight2;
+   923	                      const ctx2 = canvas2.getContext('2d');
+   924	                      if (ctx2) {
+   925	                          ctx2.fillStyle = "#FFFFFF";
+   926	                          ctx2.fillRect(0,0,canvas2.width, canvas2.height);
+   927	                          ctx2.drawImage(img2, 0, 0, targetWidth2, targetHeight2);
+   928	                          const dataUrl2 = canvas2.toDataURL('image/jpeg', 0.65);
+   929	                          pdf.addImage(dataUrl2, 'JPEG', x2, y2, drawWidth2, drawHeight2);
+   930	                      }
+   931	                  } catch(e) {
+   932	                      console.error("Error loading second image", e);
+   933	                  }
+   934	                  
+   935	                  const descBoxWidth = pageWidth - 60;
+   936	                  const descBoxX = 30;
+   937	                  const descBoxY = 60;
+   938	                  
+   939	                  // Calculate heights based on content
+   940	                  pdf.setFontSize(16);
+   941	                  pdf.setFont("helvetica", "bold");
+   942	                  const splitTitle2 = pdf.splitTextToSize(product.title, descBoxWidth - 80);
+   943	                  const titleOffset = splitTitle2.length * 22 + 15;
+   944	                  
+   945	                  pdf.setFontSize(13);
+   946	                  pdf.setFont("helvetica", "normal");
+   947	                  const splitDesc = pdf.splitTextToSize(plainTextDesc, descBoxWidth - 80);
+   948	                  
+   949	                  // 19pt per line height for desc
+   950	                  const contentHeight = 110 + titleOffset + (splitDesc.length * 19);
+   951	                  const paddingBottom = 45;
+   952	                  let descBoxHeight = contentHeight + paddingBottom;
+   953	                  
+   954	                  const maxBoxHeight = pageHeight - 120;
+   955	                  if (descBoxHeight > maxBoxHeight) {
+   956	                      descBoxHeight = maxBoxHeight;
+   957	                  }
+   958	                  
+   959	                  setPdfOpacity(pdf, 0.75); 
+   960	                  pdf.setFillColor(15, 15, 15);
+   961	                  pdf.roundedRect(descBoxX, descBoxY, descBoxWidth, descBoxHeight, 16, 16, 'F');
+   962	                  
+   963	                  setPdfOpacity(pdf, 0.5);
+   964	                  pdf.setDrawColor(255, 255, 255);
+   965	                  pdf.setLineWidth(1.5);
+   966	                  pdf.roundedRect(descBoxX, descBoxY, descBoxWidth, descBoxHeight, 16, 16, 'D');
+   967	                  
+   968	                  setPdfOpacity(pdf, 1.0);
+   969	                  
+   970	                  pdf.setTextColor(255, 255, 255);
+   971	                  pdf.setFontSize(24);
+   972	                  pdf.setFont("helvetica", "bold");
+   973	                  pdf.text("Descripción", descBoxX + 40, descBoxY + 50);
+   974	                  
+   975	                  pdf.setFillColor(212, 175, 55);
+   976	                  pdf.roundedRect(descBoxX + 40, descBoxY + 65, 85, 4, 2, 2, 'F');
+   977	                  
+   978	                  pdf.setFontSize(16);
+   979	                  pdf.setFont("helvetica", "bold");
+   980	                  pdf.setTextColor(255, 255, 255);
+   981	                  
+   982	                  pdf.text(splitTitle2, descBoxX + 40, descBoxY + 105);
+   983	                  
+   984	                  pdf.setFontSize(13);
+   985	                  pdf.setFont("helvetica", "normal");
+   986	                  pdf.setTextColor(235, 235, 235);
+   987	                  
+   988	                  const maxLines = Math.floor((descBoxHeight - 115 - titleOffset) / 19);
+   989	                  let linesToPrint = splitDesc;
+   990	                  if (linesToPrint.length > maxLines) {
+   991	                      linesToPrint = linesToPrint.slice(0, maxLines);
+   992	                      linesToPrint[linesToPrint.length - 1] = linesToPrint[linesToPrint.length - 1] + "...";
+   993	                  }
+   994	                  
+   995	                  pdf.text(linesToPrint, descBoxX + 40, descBoxY + 105 + titleOffset, { lineHeightFactor: 1.6 });
+   996	              }
+   997	          }
+   998	      }
+   999	      
+  1000	      pdf.save(`Catalogo_${printBrand}${printCategory !== "TODOS" ? `_${printCategory}` : ""}.pdf`);
+  1001	      setToastMessage("¡Catálogo generado con éxito!");
+  1002	      setTimeout(() => setToastMessage(null), 3000);
+  1003	    } catch (e) {
+  1004	      console.error(e);
+  1005	      setToastMessage("Hubo un error al generar el PDF.");
+  1006	      setTimeout(() => setToastMessage(null), 3000);
+  1007	    } finally {
+  1008	      setIsGeneratingPDF(false);
+  1009	    }
+  1010	  };
+  1011	
+  1012	  const openModal = (product: Product) => {
+  1013	    setSelectedProduct(product);
+  1014	    setSelectedVariantIndex(0);
+  1015	
+  1016	    // Preload variant images in memory for instant switching
+  1017	    if (product.images && product.images.length > 0) {
+  1018	      product.images.forEach((imgUrl) => {
+  1019	        const optUrl = getOptimizedImageUrl(imgUrl, 1200);
+  1020	        const img = new Image();

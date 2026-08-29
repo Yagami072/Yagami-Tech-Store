@@ -1,0 +1,532 @@
+{
+  "itemId": "2441",
+  "name": "Cobertor Pachicalientito Andrómeda",
+  "nameComplete": "Cobertor Pachicalientito Andrómeda",
+  "complementName": "",
+  "ean": "",
+  "referenceId": [
+    {
+      "Key": "RefId",
+      "Value": "CBOM397.I"
+    }
+  ],
+  "measurementUnit": "un",
+  "unitMultiplier": 1,
+  "modalType": "",
+  "isKit": false,
+  "images": [
+    {
+      "imageId": "181514",
+      "imageLabel": "CBOM397.jpg",
+      "imageTag": "<img src=\"~/arquivos/ids/181514-#width#-#height#/CBOM397.jpg?v=638877703657970000\" width=\"#width#\" height=\"#height#\" alt=\"CBOM397.jpg\" id=\"\" />",
+      "imageUrl": "https://concordmx.vteximg.com.br/arquivos/ids/181514/CBOM397.jpg?v=638877703657970000",
+      "imageText": "CBOM397.jpg",
+      "imageLastModified": "2025-07-10T18:52:45.7970000Z"
+    },
+    {
+      "imageId": "181515",
+      "imageLabel": "CBOM397_2.jpg",
+      "imageTag": "<img src=\"~/arquivos/ids/181515-#width#-#height#/CBOM397_2.jpg?v=638877703657970000\" width=\"#width#\" height=\"#height#\" alt=\"CBOM397_2.jpg\" id=\"\" />",
+      "imageUrl": "https://concordmx.vteximg.com.br/arquivos/ids/181515/CBOM397_2.jpg?v=638877703657970000",
+      "imageText": "CBOM397_2.jpg",
+      "imageLastModified": "2025-07-10T18:52:45.7970000Z"
+    },
+    {
+      "imageId": "181516",
+      "imageLabel": "CBOM397_3.jpg",
+      "imageTag": "<img src=\"~/arquivos/ids/181516-#width#-#height#/CBOM397_3.jpg?v=638877703657970000\" width=\"#width#\" height=\"#height#\" alt=\"CBOM397_3.jpg\" id=\"\" />",
+      "imageUrl": "https://concordmx.vteximg.com.br/arquivos/ids/181516/CBOM397_3.jpg?v=638877703657970000",
+      "imageText": "CBOM397_3.jpg",
+      "imageLastModified": "2025-07-10T18:52:45.7970000Z"
+    },
+    {
+      "imageId": "181517",
+      "imageLabel": "CBOM397_4.jpg",
+      "imageTag": "<img src=\"~/arquivos/ids/181517-#width#-#height#/CBOM397_4.jpg?v=638877703658100000\" width=\"#width#\" height=\"#height#\" alt=\"CBOM397_4.jpg\" id=\"\" />",
+      "imageUrl": "https://concordmx.vteximg.com.br/arquivos/ids/181517/CBOM397_4.jpg?v=638877703658100000",
+      "imageText": "CBOM397_4.jpg",
+      "imageLastModified": "2025-07-10T18:52:45.8100000Z"
+    },
+    {
+      "imageId": "181518",
+      "imageLabel": "",
+      "imageTag": "<img src=\"~/arquivos/ids/181518-#width#-#height#/Infografias-cobertor.jpg?v=638895149031570000\" width=\"#width#\" height=\"#height#\" alt=\"Infografias-cobertor\" id=\"\" />",
+      "imageUrl": "https://concordmx.vteximg.com.br/arquivos/ids/181518/Infografias-cobertor.jpg?v=638895149031570000",
+      "imageText": "Infografias-cobertor",
+      "imageLastModified": "2025-07-30T23:28:23.1570000Z"
+    },
+    {
+      "imageId": "181519",
+      "imageLabel": "",
+      "imageTag": "<img src=\"~/arquivos/ids/181519-#width#-#height#/Infografias-cobertor2.jpg?v=638895149031570000\" width=\"#width#\" height=\"#height#\" alt=\"Infografias-cobertor2\" id=\"\" />",
+      "imageUrl": "https://concordmx.vteximg.com.br/arquivos/ids/181519/Infografias-cobertor2.jpg?v=638895149031570000",
+      "imageText": "Infografias-cobertor2",
+      "imageLastModified": "2025-07-30T23:28:23.1570000Z"
+    },
+    {
+      "imageId": "181520",
+      "imageLabel": "",
+      "imageTag": "<img src=\"~/arquivos/ids/181520-#width#-#height#/Infografias-cobertor3.jpg?v=638895149031700000\" width=\"#width#\" height=\"#height#\" alt=\"Infografias-cobertor3\" id=\"\" />",
+      "imageUrl": "https://concordmx.vteximg.com.br/arquivos/ids/181520/Infografias-cobertor3.jpg?v=638895149031700000",
+      "imageText": "Infografias-cobertor3",
+      "imageLastModified": "2025-07-30T23:28:23.1700000Z"
+    }
+  ],
+  "Tamaño": [
+    "Individual XL"
+  ],
+  "Color": [
+    "Negro/Gris"
+  ],
+  "variations": [
+    "Tamaño",
+    "Color"
+  ],
+  "sellers": [
+    {
+      "sellerId": "1",
+      "sellerName": "Colchas Concord",
+      "addToCartLink": "https://www.colchasconcord.com.mx/checkout/cart/add?sku=2441&qty=1&seller=1&sc=1&price=44900&cv=_&sc=1",
+      "sellerDefault": true,
+      "commertialOffer": {
+        "DeliverySlaSamplesPerRegion": {
+          "0": {
+            "DeliverySlaPerTypes": [],
+            "Region": null
+          }
+        },
+        "Installments": [
+          {
+            "Value": 449,
+            "InterestRate": 0,
+            "TotalValuePlusInterestRate": 449,
+            "NumberOfInstallments": 1,
+            "PaymentSystemName": "Visa",
+            "PaymentSystemGroupName": "creditCardPaymentGroup",
+            "Name": "Visa à vista"
+          },
+          {
+            "Value": 449,
+            "InterestRate": 0,
+            "TotalValuePlusInterestRate": 449,
+            "NumberOfInstallments": 1,
+            "PaymentSystemName": "Mastercard",
+            "PaymentSystemGroupName": "creditCardPaymentGroup",
+            "Name": "Mastercard à vista"
+          },
+          {
+            "Value": 449,
+            "InterestRate": 0,
+            "TotalValuePlusInterestRate": 449,
+            "NumberOfInstallments": 1,
+            "PaymentSystemName": "Visa Electron",
+            "PaymentSystemGroupName": "debitCardPaymentGroup",
+            "Name": "Visa Electron à vista"
+          },
+          {
+            "Value": 449,
+            "InterestRate": 0,
+            "TotalValuePlusInterestRate": 449,
+            "NumberOfInstallments": 1,
+            "PaymentSystemName": "Mastercard Debit",
+            "PaymentSystemGroupName": "debitCardPaymentGroup",
+            "Name": "Mastercard Debit à vista"
+          },
+          {
+            "Value": 449,
+            "InterestRate": 0,
+            "TotalValuePlusInterestRate": 449,
+            "NumberOfInstallments": 1,
+            "PaymentSystemName": "MercadoPagoPro",
+            "PaymentSystemGroupName": "MercadoPagoProPaymentGroup",
+            "Name": "MercadoPagoPro à vista"
+          },
+          {
+            "Value": 449,
+            "InterestRate": 0,
+            "TotalValuePlusInterestRate": 449,
+            "NumberOfInstallments": 1,
+            "PaymentSystemName": "MercadoPagoOff",
+            "PaymentSystemGroupName": "MercadoPagoOffPaymentGroup",
+            "Name": "MercadoPagoOff à vista"
+          },
+          {
+            "Value": 449,
+            "InterestRate": 0,
+            "TotalValuePlusInterestRate": 449,
+            "NumberOfInstallments": 1,
+            "PaymentSystemName": "Aplazo Payment",
+            "PaymentSystemGroupName": "aplazoPaymentGroup",
+            "Name": "Aplazo Payment à vista"
+          },
+          {
+            "Value": 449,
+            "InterestRate": 0,
+            "TotalValuePlusInterestRate": 449,
+            "NumberOfInstallments": 1,
+            "PaymentSystemName": "Pago por transferencia",
+            "PaymentSystemGroupName": "custom202PaymentGroupPaymentGroup",
+            "Name": "Pago por transferencia à vista"
+          }
+        ],
+        "DiscountHighLight": [],
+        "GiftSkuIds": [],
+        "Teasers": [],
+        "PromotionTeasers": [],
+        "BuyTogether": [],
+        "ItemMetadataAttachment": [],
+        "Price": 449,
+        "ListPrice": 669,
+        "PriceWithoutDiscount": 449,
+        "FullSellingPrice": 449,
+        "PriceToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImJmN2YzNGVjLTE3MTYtNGQ0NC05ZDg1LTE1Y2Y1MDVmYTk1ZiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7InByaWNlIjo0NDkwMCwicHJpY2VXaXRob3V0RGlzY291bnQiOjQ0OTAwLCJzZWxsZXIiOiIxIiwiaWQiOiIyNDQxIiwiYWNjb3VudE5hbWUiOiJjb25jb3JkbXgiLCJzYWxlc0NoYW5uZWwiOiIxIn0sImV4cCI6MTc4NTY2MTQwNywiaWF0IjoxNzg1NjU5NjA3LCJqdGkiOiJiMjgxNmVjNi1hZmM4LTRmMzQtYjQyMy1jZGZhNTRiNDI5NzUiLCJpc3MiOiJzZXNzaW9uL2RhdGEtc2lnbmVyIn0.cX8LftCqnC6iRafOZFPSvPzC4xwsCIpc-3Ec3Hqr0oXUyUQLsezyF2War-YHxe7BK-bUviDxraocuFWs-pFcEA",
+        "RewardValue": 0,
+        "PriceValidUntil": "2027-08-01T00:00:00Z",
+        "AvailableQuantity": 99999,
+        "IsAvailable": true,
+        "Tax": 0,
+        "DeliverySlaSamples": [
+          {
+            "DeliverySlaPerTypes": [],
+            "Region": null
+          }
+        ],
+        "GetInfoErrorMessage": null,
+        "CacheVersionUsedToCallCheckout": "_",
+        "PaymentOptions": {
+          "installmentOptions": [
+            {
+              "paymentSystem": "2",
+              "bin": null,
+              "paymentName": "Visa",
+              "paymentGroupName": "creditCardPaymentGroup",
+              "value": 44900,
+              "installments": [
+                {
+                  "count": 1,
+                  "hasInterestRate": false,
+                  "interestRate": 0,
+                  "value": 44900,
+                  "total": 44900,
+                  "sellerMerchantInstallments": [
+                    {
+                      "id": "CONCORDMX",
+                      "count": 1,
+                      "hasInterestRate": false,
+                      "interestRate": 0,
+                      "value": 44900,
+                      "total": 44900
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "paymentSystem": "4",
+              "bin": null,
+              "paymentName": "Mastercard",
+              "paymentGroupName": "creditCardPaymentGroup",
+              "value": 44900,
+              "installments": [
+                {
+                  "count": 1,
+                  "hasInterestRate": false,
+                  "interestRate": 0,
+                  "value": 44900,
+                  "total": 44900,
+                  "sellerMerchantInstallments": [
+                    {
+                      "id": "CONCORDMX",
+                      "count": 1,
+                      "hasInterestRate": false,
+                      "interestRate": 0,
+                      "value": 44900,
+                      "total": 44900
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "paymentSystem": "10",
+              "bin": null,
+              "paymentName": "Visa Electron",
+              "paymentGroupName": "debitCardPaymentGroup",
+              "value": 44900,
+              "installments": [
+                {
+                  "count": 1,
+                  "hasInterestRate": false,
+                  "interestRate": 0,
+                  "value": 44900,
+                  "total": 44900,
+                  "sellerMerchantInstallments": [
+                    {
+                      "id": "CONCORDMX",
+                      "count": 1,
+                      "hasInterestRate": false,
+                      "interestRate": 0,
+                      "value": 44900,
+                      "total": 44900
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "paymentSystem": "65",
+              "bin": null,
+              "paymentName": "Mastercard Debit",
+              "paymentGroupName": "debitCardPaymentGroup",
+              "value": 44900,
+              "installments": [
+                {
+                  "count": 1,
+                  "hasInterestRate": false,
+                  "interestRate": 0,
+                  "value": 44900,
+                  "total": 44900,
+                  "sellerMerchantInstallments": [
+                    {
+                      "id": "CONCORDMX",
+                      "count": 1,
+                      "hasInterestRate": false,
+                      "interestRate": 0,
+                      "value": 44900,
+                      "total": 44900
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "paymentSystem": "127",
+              "bin": null,
+              "paymentName": "MercadoPagoPro",
+              "paymentGroupName": "MercadoPagoProPaymentGroup",
+              "value": 44900,
+              "installments": [
+                {
+                  "count": 1,
+                  "hasInterestRate": false,
+                  "interestRate": 0,
+                  "value": 44900,
+                  "total": 44900,
+                  "sellerMerchantInstallments": [
+                    {
+                      "id": "CONCORDMX",
+                      "count": 1,
+                      "hasInterestRate": false,
+                      "interestRate": 0,
+                      "value": 44900,
+                      "total": 44900
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "paymentSystem": "156",
+              "bin": null,
+              "paymentName": "MercadoPagoOff",
+              "paymentGroupName": "MercadoPagoOffPaymentGroup",
+              "value": 44900,
+              "installments": [
+                {
+                  "count": 1,
+                  "hasInterestRate": false,
+                  "interestRate": 0,
+                  "value": 44900,
+                  "total": 44900,
+                  "sellerMerchantInstallments": [
+                    {
+                      "id": "CONCORDMX",
+                      "count": 1,
+                      "hasInterestRate": false,
+                      "interestRate": 0,
+                      "value": 44900,
+                      "total": 44900
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "paymentSystem": "174",
+              "bin": null,
+              "paymentName": "Aplazo Payment",
+              "paymentGroupName": "aplazoPaymentGroup",
+              "value": 44900,
+              "installments": [
+                {
+                  "count": 1,
+                  "hasInterestRate": false,
+                  "interestRate": 0,
+                  "value": 44900,
+                  "total": 44900,
+                  "sellerMerchantInstallments": [
+                    {
+                      "id": "CONCORDMX",
+                      "count": 1,
+                      "hasInterestRate": false,
+                      "interestRate": 0,
+                      "value": 44900,
+                      "total": 44900
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "paymentSystem": "202",
+              "bin": null,
+              "paymentName": "Pago por transferencia",
+              "paymentGroupName": "custom202PaymentGroupPaymentGroup",
+              "value": 44900,
+              "installments": [
+                {
+                  "count": 1,
+                  "hasInterestRate": false,
+                  "interestRate": 0,
+                  "value": 44900,
+                  "total": 44900,
+                  "sellerMerchantInstallments": [
+                    {
+                      "id": "CONCORDMX",
+                      "count": 1,
+                      "hasInterestRate": false,
+                      "interestRate": 0,
+                      "value": 44900,
+                      "total": 44900
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "paymentSystems": [
+            {
+              "id": 2,
+              "name": "Visa",
+              "groupName": "creditCardPaymentGroup",
+              "validator": null,
+              "stringId": "2",
+              "template": "creditCardPaymentGroup-template",
+              "requiresDocument": false,
+              "isCustom": false,
+              "description": null,
+              "requiresAuthentication": false,
+              "dueDate": "2026-08-08T04:00:00Z",
+              "availablePayments": null
+            },
+            {
+              "id": 4,
+              "name": "Mastercard",
+              "groupName": "creditCardPaymentGroup",
+              "validator": null,
+              "stringId": "4",
+              "template": "creditCardPaymentGroup-template",
+              "requiresDocument": false,
+              "isCustom": false,
+              "description": null,
+              "requiresAuthentication": false,
+              "dueDate": "2026-08-08T04:00:00Z",
+              "availablePayments": null
+            },
+            {
+              "id": 10,
+              "name": "Visa Electron",
+              "groupName": "debitCardPaymentGroup",
+              "validator": null,
+              "stringId": "10",
+              "template": "debitCardPaymentGroup-template",
+              "requiresDocument": false,
+              "isCustom": false,
+              "description": null,
+              "requiresAuthentication": false,
+              "dueDate": "2026-08-08T04:00:00Z",
+              "availablePayments": null
+            },
+            {
+              "id": 65,
+              "name": "Mastercard Debit",
+              "groupName": "debitCardPaymentGroup",
+              "validator": null,
+              "stringId": "65",
+              "template": "debitCardPaymentGroup-template",
+              "requiresDocument": false,
+              "isCustom": false,
+              "description": null,
+              "requiresAuthentication": false,
+              "dueDate": "2026-08-08T04:00:00Z",
+              "availablePayments": null
+            },
+            {
+              "id": 174,
+              "name": "Aplazo Payment",
+              "groupName": "aplazoPaymentGroup",
+              "validator": null,
+              "stringId": "174",
+              "template": "aplazoPaymentGroup-template",
+              "requiresDocument": false,
+              "isCustom": false,
+              "description": null,
+              "requiresAuthentication": false,
+              "dueDate": "2026-08-08T04:00:00Z",
+              "availablePayments": null
+            },
+            {
+              "id": 202,
+              "name": "Pago por transferencia",
+              "groupName": "custom202PaymentGroupPaymentGroup",
+              "validator": null,
+              "stringId": "202",
+              "template": "custom202PaymentGroupPaymentGroup-template",
+              "requiresDocument": false,
+              "isCustom": true,
+              "description": "Banco: BBVA Cuenta Clabe: 012914002023800900 Moneda: M.N. Uso: Depósito referenciado Convenio: 2380099 Referencia: La referencia es tu número de cliente Concord. Importante: Al realizar tu pago mediante transferencia, es necesario notificarlo enviando tu comprobante al 5518010743",
+              "requiresAuthentication": false,
+              "dueDate": "2026-08-03T04:00:00Z",
+              "availablePayments": null
+            },
+            {
+              "id": 127,
+              "name": "MercadoPagoPro",
+              "groupName": "MercadoPagoProPaymentGroup",
+              "validator": null,
+              "stringId": "127",
+              "template": "MercadoPagoProPaymentGroup-template",
+              "requiresDocument": false,
+              "isCustom": false,
+              "description": null,
+              "requiresAuthentication": false,
+              "dueDate": "2026-08-08T04:00:00Z",
+              "availablePayments": null
+            },
+            {
+              "id": 156,
+              "name": "MercadoPagoOff",
+              "groupName": "MercadoPagoOffPaymentGroup",
+              "validator": null,
+              "stringId": "156",
+              "template": "MercadoPagoOffPaymentGroup-template",
+              "requiresDocument": false,
+              "isCustom": false,
+              "description": null,
+              "requiresAuthentication": false,
+              "dueDate": "2026-08-08T04:00:00Z",
+              "availablePayments": null
+            }
+          ],
+          "payments": [],
+          "giftCards": [],
+          "giftCardMessages": [],
+          "availableAccounts": [],
+          "availableTokens": []
+        }
+      }
+    }
+  ],
+  "Videos": [],
+  "estimatedDateArrival": null
+}
